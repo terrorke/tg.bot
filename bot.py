@@ -19,7 +19,7 @@ def run_web():
 
 threading.Thread(target=run_web, daemon=True).start()
 
-BOT_TOKEN = '9283957718:AAGQ7-B58HtcQFiWo-xGDTfZh07cb6LJJAg'
+BOT_TOKEN = '9283957718:AAFz-IZPYNvREQH9SuCQuFMpEIxMB6wMi9Q'
 GROQ_API_KEY = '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'
 
 SYSTEM_PROMPT = (
