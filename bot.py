@@ -1,7 +1,23 @@
+import os
 import re
 import time
+import threading
+from http.server import HTTPServer, BaseHTTPRequestHandler
 import telebot
 from groq import Groq
+
+# Мини-сервер, чтобы бесплатный Render видел, что приложение живо
+class HealthHandler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200)
+        self.end_headers()
+        self.wfile.write(b"OK")
+
+def run_web():
+    port = int(os.environ.get("PORT", 8080))
+    HTTPServer(("0.0.0.0", port), HealthHandler).serve_forever()
+
+threading.Thread(target=run_web, daemon=True).start()
 
 BOT_TOKEN = '9283957718:AAGQ7-B58HtcQFiWo-xGDTfZh07cb6LJJAg'
 GROQ_API_KEY = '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'
@@ -55,5 +71,5 @@ def handle_text(message):
 
 bot.remove_webhook()
 time.sleep(1)
-print("Бот запущен!")
+print("Бот запущен на Render!")
 bot.infinity_polling(timeout=60, long_polling_timeout=60)
